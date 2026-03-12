@@ -1,0 +1,42 @@
+<form #f="ngForm">
+
+<h2>Munkaidő napló</h2>
+
+<div class="field-group">
+<label>Projekt neve</label>
+<input type="text" name="projekt" ngModel required minlength="3" #projekt="ngModel" [class.error]="projekt.touched && projekt.invalid">
+<div class="error-container" [class.error-visible]="projekt.touched && projekt.invalid">
+  <p class="error-msg" [class.show]="projekt.errors?.['required']">Projekt neve kötelező</p>
+  <p class="error-msg" [class.show]="projekt.errors?.['minlength']">Minimum 3 karakter</p>
+</div>
+</div>
+
+<div class="field-group">
+<label>Dátum</label>
+<input type="date" name="datum" ngModel required #datum="ngModel" [class.error]="datum.touched && datum.invalid">
+<div class="error-container" [class.error-visible]="datum.touched && datum.invalid">
+  <p class="error-msg" [class.show]="datum.errors?.['required']">Dátum kötelező</p>
+</div>
+</div>
+
+<div class="field-group">
+<label>Ledolgozott órák</label>
+<input type="number" name="ora" ngModel required min="0.5" max="12" step="0.5" #ora="ngModel" [class.error]="ora.touched && ora.invalid">
+<div class="error-container" [class.error-visible]="ora.touched && ora.invalid">
+  <p class="error-msg" [class.show]="ora.errors?.['min']">Minimum 0.5 óra</p>
+  <p class="error-msg" [class.show]="ora.errors?.['max']">Maximum 12 óra</p>
+</div>
+</div>
+
+<div class="field-group">
+<label>Leírás</label>
+<input type="text" name="leiras" ngModel required maxlength="30" #leiras="ngModel" [class.error]="leiras.touched && leiras.invalid">
+<div class="error-container" [class.error-visible]="leiras.touched && leiras.invalid">
+  <p class="error-msg" [class.show]="leiras.errors?.['required']">Leírás kötelező</p>
+  <p class="error-msg" [class.show]="leiras.errors?.['maxlength']">Maximum 30 karakter</p>
+</div>
+</div>
+
+<button [disabled]="f.invalid">Regisztráció</button>
+
+</form>
